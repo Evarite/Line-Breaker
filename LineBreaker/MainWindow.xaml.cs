@@ -20,4 +20,20 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
     }
+    private void OnZoneDragEnter(object sender, DragEventArgs e)
+    {
+        throw new NotImplementedException();
+    }
+    private void OnZoneDragLeave(object sender, DragEventArgs e)
+    {
+        throw new NotImplementedException();
+    }
+    private void OnZoneDragOver(object sender, DragEventArgs e)
+    {
+        throw new NotImplementedException();
+    }
+    private void OnZoneDrop(object sender, DragEventArgs e)
+    {
+        throw new NotImplementedException();
+    }
 }
