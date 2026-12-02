@@ -1,4 +1,47 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     
+    <Color x:Key="BackgroundColor">#201A23</Color>
+    <Color x:Key="ElementColor">#2E2532</Color>
+    <Color x:Key="BorderColor">#9E4770</Color>
+    <Color x:Key="TextColor">#FBFBFB</Color>
+    <Color x:Key="AccentColor">#631D76</Color>
+    
+    <SolidColorBrush x:Key="BackgroundBrush" 
+                     Color = "{StaticResource BackgroundColor}"/>
+    <SolidColorBrush x:Key="ElementBrush"
+                     Color = "{StaticResource ElementColor}"/>
+    <SolidColorBrush x:Key="BorderBrush"
+                     Color = "{StaticResource BorderColor}"/>
+    <SolidColorBrush x:Key="TextBrush"
+                     Color = "{StaticResource TextColor}"/>
+    <SolidColorBrush x:Key="AccentBrush"
+                     Color = "{StaticResource AccentColor}"/>
+    
+    <Style TargetType="TextBox">
+        <Setter Property="Background" Value="#FBFBFB"/>
+        <Setter Property=""></Setter>
+    </Style>
+    
+    <Style TargetType="TextBlock">
+        <Setter Property="Background" Value="#FBFBFB"></Setter>
+    </Style>
+    
+    <Style x:Key="DropZoneStyle" TargetType="Border">
+        <Setter Property="BorderThickness" Value="3"/>
+        <Setter Property="Background" Value="#2E2532"/>
+        <Setter Property="BorderBrush" Value="#9E4770"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="AllowDrop" Value="True"/>
+    </Style>
+    
+    <Style x:Key="InternalTextStyle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#FBFBFB"/>
+        <Setter Property="FontFamily" Value="/Fonts/#Roboto Slab"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="IsHitTestVisible" Value="False"/>
+    </Style>
+    
 </ResourceDictionary>
