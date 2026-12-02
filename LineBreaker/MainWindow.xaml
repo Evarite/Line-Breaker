@@ -6,14 +6,31 @@
         xmlns:local="clr-namespace:LineBreaker"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800"
-        Background="{StaticResource Background}">
-    <StackPanel Margin="20">
-        <Border Style="{StaticResource DropZoneStyle}"
+        Background="{StaticResource BackgroundBrush}">
+    
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="20"/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+        
+        <Border Style="{StaticResource DropZoneStyle}" 
+                Grid.Column="0"
                 DragEnter="OnZoneDragEnter"
                 DragLeave="OnZoneDragLeave"
                 DragOver="OnZoneDragOver"
-                Drop="OnZoneDrop">
-            <TextBlock Text="Drop .txt files here" FontSize="25"/>
+                Drop="OnZoneDrop"
+                MinWidth="200"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch">
+            <TextBlock Style="{StaticResource InternalTextStyle}"
+                       Text="Drop .txt files here" FontSize="25"/>
         </Border>
-    </StackPanel>
+        
+        <TextBlock Grid.Column="2"
+                   MinWidth="200"
+                   HorizontalAlignment="Stretch"
+                   VerticalAlignment="Top"/>
+    </Grid>
 </Window>

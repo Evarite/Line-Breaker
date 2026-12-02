@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using LineBreaker.EventHandlers;
 
 namespace LineBreaker;
 
@@ -16,24 +17,17 @@ namespace LineBreaker;
 /// </summary>
 public partial class MainWindow : Window
 {
-    public MainWindow()
-    {
-        InitializeComponent();
-    }
-    private void OnZoneDragEnter(object sender, DragEventArgs e)
-    {
-        throw new NotImplementedException();
-    }
-    private void OnZoneDragLeave(object sender, DragEventArgs e)
-    {
-        throw new NotImplementedException();
-    }
-    private void OnZoneDragOver(object sender, DragEventArgs e)
-    {
-        throw new NotImplementedException();
-    }
-    private void OnZoneDrop(object sender, DragEventArgs e)
-    {
-        throw new NotImplementedException();
-    }
+    public MainWindow() => InitializeComponent();
+
+    private void OnZoneDragEnter(object sender, DragEventArgs e) =>
+        DropZoneHandlers.OnZoneDragEnter(sender, e);
+    
+    private void OnZoneDragLeave(object sender, DragEventArgs e) =>
+        DropZoneHandlers.OnZoneDragLeave(sender, e);
+    
+    private void OnZoneDragOver(object sender, DragEventArgs e) =>
+        DropZoneHandlers.OnZoneDragOver(sender, e);
+    
+    private void OnZoneDrop(object sender, DragEventArgs e) =>
+        DropZoneHandlers.OnZoneDrop(sender, e);
 }
