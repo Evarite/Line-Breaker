@@ -45,11 +45,7 @@ public static class DropZoneHandler
                 (string[]?)e.Data.GetData(DataFormats.FileDrop)
                 ?? throw new InvalidOperationException("Dropped files are null");
 
-            foreach (string file in files)
-            {
-                Console.WriteLine($"I have just eaten: {file}");
-                FileValidator.Validate(file);
-            }
+            List<string> validFiles = [.. files.Where(FileValidator.Validate)];
         }
         catch (Exception exception)
         {

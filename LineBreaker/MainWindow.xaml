@@ -30,7 +30,8 @@
         <StackPanel Grid.Column="2">
             <TextBlock Text="Line characters limit" FontSize="20"/>
             
-            <TextBox Margin="0, 15, 0, 0"
+            <TextBox x:Name="CharactersLimit"
+                     Margin="0, 15, 0, 0"
                      Height="30"
                      Tag="Type the limit here..."></TextBox>
             
