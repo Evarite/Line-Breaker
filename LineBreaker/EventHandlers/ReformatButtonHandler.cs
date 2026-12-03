@@ -12,6 +12,9 @@ public static class ReformatButtonHandler
     public static void OnButtonClick(object sender, RoutedEventArgs args,
         string charactersLimit)
     {
-        int limit = LimitValidator.Validate(charactersLimit);
+        if (LimitValidator.Validate(charactersLimit, out int limit))
+        {
+            
+        }
     }
 }

@@ -9,32 +9,26 @@ namespace LineBreaker.Validators;
 
 public static class LimitValidator
 {
-    public static int Validate(string charactersLimit)
+    public static bool Validate(string charactersLimit, out int intLimit)
     {
-        switch (charactersLimit)
+        intLimit = 0;
+        
+        if (string.IsNullOrWhiteSpace(charactersLimit))
         {
-            case "":
-                NotificationService.ShowError("Empty limit", "You must enter a characters limit");
-                Log.Warning("CharactersLimit is empty");
-                break;
-            case "0":
-                NotificationService.ShowError("Limit is zero", "Limit cannot be a zero");
-                Log.Warning("CharactersLimit is zero");
-                break;
+            NotificationService.ShowError("Empty limit", "You must enter a characters limit");
+            Log.Warning("CharactersLimit is empty");
+            return false;
         }
 
-        var limit = 0;
-
-        try
+        if (!int.TryParse(charactersLimit, out int limit) || limit <= 0)
         {
-            limit = int.Parse(charactersLimit);
+            NotificationService.ShowError("Invalid limit", "Limit must be a positive number");
+            Log.Warning("CharactersLimit is invalid or zero");
+            return false;
         }
-        catch (FormatException e)
-        {
-            NotificationService.ShowError("Invalid limit", "Limit must be a number");
-            Log.Error($"Invalid limit {charactersLimit}: {e}");
-        }
+        
+        intLimit = limit;
 
-        return limit;
+        return true;
     }
 }
