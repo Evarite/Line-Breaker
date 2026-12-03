@@ -10,6 +10,8 @@ public static class FilesHandler
 {
     private static readonly List<string> s_files = [];
 
+    public static string SaveDirectory { get; set; } = string.Empty;
+    
     public static void HandleFiles()
     {
     }

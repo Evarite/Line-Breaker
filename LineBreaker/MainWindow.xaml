@@ -70,7 +70,7 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="100"/>
                     <ColumnDefinition Width="10"/>
-                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="25"/>
@@ -91,7 +91,9 @@
                 
                 <TextBlock Grid.Column="2"
                            Text="Currently loaded files count:"
-                           FontSize="18"/>
+                           FontSize="18"
+                           HorizontalAlignment="Stretch"
+                           TextAlignment="Right"/>
                 <TextBlock x:Name="LoadedFilesCount" 
                            Grid.Column="2"
                            Grid.Row="1"
