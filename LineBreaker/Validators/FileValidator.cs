@@ -18,7 +18,7 @@ public static class FileValidator
         }
         catch (FileExtensionException exception)
         {
-            var errorType = "File extension mismatch";
+            string errorType = "File extension mismatch";
             
             NotificationService.ShowError(errorType, exception.Message);
             Log.Error(exception, errorType);

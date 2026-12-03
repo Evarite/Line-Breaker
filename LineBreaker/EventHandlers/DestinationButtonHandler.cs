@@ -21,7 +21,7 @@ public static class DestinationButtonHandler
         
         string saveDirectory = dialog.FolderName;
             
-        FilesHandler.SaveDirectory = saveDirectory;
+        ReformatButtonHandler.SaveDirectory = saveDirectory;
         output.Text = saveDirectory;
     }
 }
