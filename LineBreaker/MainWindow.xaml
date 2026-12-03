@@ -65,6 +65,43 @@
                            Text="Reformat files"
                            FontSize="20"/>
             </Button>
+            
+            <Grid Margin="0, 50, 0, 0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="25"/>
+                    <RowDefinition Height="25"/>
+                </Grid.RowDefinitions>
+                
+                
+                <Button Grid.Column="0"
+                        Grid.RowSpan="2"
+                        Height = "40"
+                        Width="100"
+                        HorizontalAlignment="Left"
+                        Click="OnClearFilesButtonClick">
+                    <TextBlock Style="{StaticResource InternalTextStyle}"
+                               Text="Clear all files"
+                               FontSize="15"/>
+                </Button>
+                
+                <TextBlock Grid.Column="2"
+                           Text="Currently loaded files count:"
+                           FontSize="18"
+                           HorizontalAlignment="Stretch"
+                           TextAlignment="Right"/>
+                <TextBlock x:Name="LoadedFilesCount" 
+                           Grid.Column="2"
+                           Grid.Row="1"
+                           Text="0"
+                           FontSize="18"
+                           TextAlignment="Right"
+                           HorizontalAlignment="Stretch"/>
+            </Grid>
         </StackPanel>
         
         <ItemsControl x:Name="NotificationContainer" 

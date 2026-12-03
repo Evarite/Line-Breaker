@@ -1,4 +1,4 @@
-﻿#region Usings
+﻿#region
 
 using System.Windows;
 using LineBreaker.EventHandlers;
@@ -26,11 +26,14 @@ public partial class MainWindow : Window
         DropZoneHandler.OnZoneDragLeave(sender, e);
 
     private void OnZoneDrop(object sender, DragEventArgs e) =>
-        DropZoneHandler.OnZoneDrop(sender, e);
+        DropZoneHandler.OnZoneDrop(sender, e, LoadedFilesCount);
 
     private void OnReformatButtonClick(object sender, RoutedEventArgs e) =>
         ReformatButtonHandler.OnButtonClick(sender, e, CharactersLimit.Text);
 
     private void OnDestinationButtonClick(object sender, RoutedEventArgs e) =>
         DestinationButtonHandler.OnDestinationButtonClick(sender, e, SaveFolderName);
+
+    private void OnClearFilesButtonClick(object sender, RoutedEventArgs e) =>
+        ClearButtonHandler.OnClearButtonClick(sender, e, LoadedFilesCount);
 }

@@ -1,13 +1,12 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
+using LineBreaker.FileHandlers;
 using Microsoft.Win32;
 
 namespace LineBreaker.EventHandlers;
 
 public static class DestinationButtonHandler
 {
-    private static string? s_saveDirectory;
-    
     public static void OnDestinationButtonClick(object sender, RoutedEventArgs e,
         TextBox output)
     {
@@ -17,10 +16,12 @@ public static class DestinationButtonHandler
             InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)
         };
 
-        if (dialog.ShowDialog() == true)
-        {
-            s_saveDirectory = dialog.FolderName;
-            output.Text = s_saveDirectory;
-        }
+        if (dialog.ShowDialog() != true) 
+            return;
+        
+        string saveDirectory = dialog.FolderName;
+            
+        ReformatButtonHandler.SaveDirectory = saveDirectory;
+        output.Text = saveDirectory;
     }
 }
