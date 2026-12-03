@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using LineBreaker.Validators;
 
 namespace LineBreaker.EventHandlers;
 
@@ -43,9 +44,12 @@ public static class DropZoneHandler
             string[] files =
                 (string[]?)e.Data.GetData(DataFormats.FileDrop)
                 ?? throw new InvalidOperationException("Dropped files are null");
-            
-            foreach(string file in files)
-                Console.WriteLine($"I have just eaten a file: {file}");
+
+            foreach (string file in files)
+            {
+                Console.WriteLine($"I have just eaten: {file}");
+                FileValidator.Validate(file);
+            }
         }
         catch (Exception exception)
         {
