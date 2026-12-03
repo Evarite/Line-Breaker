@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using LineBreaker.Exceptions;
+using LineBreaker.Notifications;
 using LineBreaker.Validators;
 using Serilog;
 
@@ -50,12 +51,9 @@ public static class DropZoneHandler
                 FileValidator.Validate(file);
             }
         }
-        catch (FileExtensionException exception)
-        {
-            Log.Error(exception, "File extension mismatch");
-        }
         catch (Exception exception)
         {
+            NotificationService.ShowError("Unrecognized error", exception.Message);
             Log.Error(exception, "An unrecognized error occured during file drop");
         }
     }

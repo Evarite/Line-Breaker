@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Collections.ObjectModel;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -9,6 +10,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using LineBreaker.EventHandlers;
+using LineBreaker.Notifications;
 
 namespace LineBreaker;
 
@@ -17,7 +19,11 @@ namespace LineBreaker;
 /// </summary>
 public partial class MainWindow : Window
 {
-    public MainWindow() => InitializeComponent();
+    public MainWindow()
+    {
+        InitializeComponent();
+        NotificationContainer.ItemsSource = NotificationService.Items;
+    }
 
     private void OnZoneDragEnter(object sender, DragEventArgs e) =>
         DropZoneHandler.OnZoneDragEnter(sender, e);
