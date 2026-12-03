@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System.Diagnostics;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
@@ -36,19 +37,20 @@ public static class DropZoneHandler
 
         if (!e.Data.GetDataPresent(DataFormats.FileDrop)) 
             return;
-
+        
         try
         {
             string[] files =
                 (string[]?)e.Data.GetData(DataFormats.FileDrop)
                 ?? throw new InvalidOperationException("Dropped files are null");
+            
+            foreach(string file in files)
+                Console.WriteLine($"I have just eaten a file: {file}");
         }
         catch (Exception exception)
         {
             Console.WriteLine(exception.Message);
         }
-
-        //TODO Handle files here
     }
 
     private static void AnimateBackground(Border border, Color targetColor)
