@@ -1,11 +1,17 @@
-﻿using System.Windows;
+﻿#region
+
+using System.Windows;
+using LineBreaker.Validators;
+
+#endregion
 
 namespace LineBreaker.EventHandlers;
 
 public static class ReformatButtonHandler
 {
-    public static void OnButtonClick(object sender, RoutedEventArgs args)
+    public static void OnButtonClick(object sender, RoutedEventArgs args,
+        string charactersLimit)
     {
-        
+        int limit = LimitValidator.Validate(charactersLimit);
     }
 }

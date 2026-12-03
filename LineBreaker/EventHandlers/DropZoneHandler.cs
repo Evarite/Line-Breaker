@@ -1,7 +1,12 @@
-﻿using System.Windows;
+﻿using System.Diagnostics;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using LineBreaker.Exceptions;
+using LineBreaker.Notifications;
+using LineBreaker.Validators;
+using Serilog;
 
 namespace LineBreaker.EventHandlers;
 
@@ -24,11 +29,6 @@ public static class DropZoneHandler
             AnimateBackground(border, DefaultBgColor);
     }
     
-    public static void OnZoneDragOver(object sender, DragEventArgs e)
-    {
-        
-    }
-    
     public static void OnZoneDrop(object sender, DragEventArgs e)
     {
         if(sender is Border border)
@@ -37,18 +37,21 @@ public static class DropZoneHandler
         if (!e.Data.GetDataPresent(DataFormats.FileDrop)) 
             return;
 
+        Log.Information("Files dropped");
+
         try
         {
             string[] files =
                 (string[]?)e.Data.GetData(DataFormats.FileDrop)
                 ?? throw new InvalidOperationException("Dropped files are null");
+
+            List<string> validFiles = [.. files.Where(FileValidator.Validate)];
         }
         catch (Exception exception)
         {
-            Console.WriteLine(exception.Message);
+            NotificationService.ShowError("Unrecognized error", exception.Message);
+            Log.Error(exception, "An unrecognized error occured during file drop");
         }
-
-        //TODO Handle files here
     }
 
     private static void AnimateBackground(Border border, Color targetColor)
