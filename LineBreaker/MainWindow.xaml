@@ -34,7 +34,8 @@
                      Height="30"
                      Tag="Type the limit here..."></TextBox>
             <Button Margin="0, 50, 0,0"
-                    Height="60">
+                    Height="60"
+                    Click="OnButtonClick">
                 <TextBlock Style="{StaticResource InternalTextStyle}"
                            Text="Reformat files"
                            FontSize="20"/>

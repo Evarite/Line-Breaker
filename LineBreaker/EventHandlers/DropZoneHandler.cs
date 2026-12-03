@@ -5,7 +5,7 @@ using System.Windows.Media.Animation;
 
 namespace LineBreaker.EventHandlers;
 
-public static class DropZoneHandlers
+public static class DropZoneHandler
 {
     private const int AnimationDuration = 200;
     
