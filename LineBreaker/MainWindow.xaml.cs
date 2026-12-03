@@ -20,14 +20,20 @@ public partial class MainWindow : Window
     public MainWindow() => InitializeComponent();
 
     private void OnZoneDragEnter(object sender, DragEventArgs e) =>
-        DropZoneHandlers.OnZoneDragEnter(sender, e);
+        DropZoneHandler.OnZoneDragEnter(sender, e);
     
     private void OnZoneDragLeave(object sender, DragEventArgs e) =>
-        DropZoneHandlers.OnZoneDragLeave(sender, e);
+        DropZoneHandler.OnZoneDragLeave(sender, e);
     
     private void OnZoneDragOver(object sender, DragEventArgs e) =>
-        DropZoneHandlers.OnZoneDragOver(sender, e);
+        DropZoneHandler.OnZoneDragOver(sender, e);
     
     private void OnZoneDrop(object sender, DragEventArgs e) =>
-        DropZoneHandlers.OnZoneDrop(sender, e);
+        DropZoneHandler.OnZoneDrop(sender, e);
+
+    private void OnReformatButtonClick(object sender, RoutedEventArgs e) =>
+        ReformatButtonHandler.OnButtonClick(sender, e);
+
+    private void OnDestinationButtonClick(object sender, RoutedEventArgs e) =>
+        DestinationButtonHandler.OnDestinationButtonClick(sender, e, SaveFolderName);
 }

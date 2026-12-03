@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:LineBreaker"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800"
+        Title="Line Breaker" Height="450" Width="800"
         Background="{StaticResource BackgroundBrush}">
     
     <Grid Margin="20">
@@ -28,9 +28,43 @@
                        Text="Drop .txt files here" FontSize="25"/>
         </Border>
         
-        <TextBlock Grid.Column="2"
-                   MinWidth="200"
-                   HorizontalAlignment="Stretch"
-                   VerticalAlignment="Top"/>
+        <StackPanel Grid.Column="2">
+            <TextBlock Text="Line characters limit" FontSize="20"/>
+            
+            <TextBox Margin="0, 15, 0, 0"
+                     Height="30"
+                     Tag="Type the limit here..."></TextBox>
+            
+            <TextBlock Text="Save destination" FontSize="16" 
+                       Margin="0, 30, 0,15"/>
+            
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="30"/>
+                    <ColumnDefinition Width="5"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBox Grid.Column="2" 
+                         x:Name="SaveFolderName"
+                         Tag="Choose save folder"
+                         IsReadOnly="True"
+                         Height="30"/>
+                <Button Grid.Column="0"
+                        Click="OnDestinationButtonClick">
+                    <TextBlock Style="{StaticResource InternalTextStyle}"
+                               Text="&#xED25;"
+                               FontFamily="Segoe MDL2 Assets"/>
+                </Button>
+            </Grid>
+            
+            <Button Margin="0, 50, 0,0"
+                    Height="60"
+                    Click="OnReformatButtonClick">
+                <TextBlock Style="{StaticResource InternalTextStyle}"
+                           Text="Reformat files"
+                           FontSize="20"/>
+            </Button>
+        </StackPanel>
     </Grid>
 </Window>

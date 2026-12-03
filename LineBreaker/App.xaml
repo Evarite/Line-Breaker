@@ -6,7 +6,7 @@
     <Application.Resources>
          <ResourceDictionary>
              <ResourceDictionary.MergedDictionaries>
-                 <ResourceDictionary Source="Styles.xaml"/>
+                 <ResourceDictionary Source="pack://application:,,,/LineBreaker;component/Styles.xaml"/>
              </ResourceDictionary.MergedDictionaries>
          </ResourceDictionary>
     </Application.Resources>
