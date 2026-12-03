@@ -19,7 +19,6 @@
                 Grid.Column="0"
                 DragEnter="OnZoneDragEnter"
                 DragLeave="OnZoneDragLeave"
-                DragOver="OnZoneDragOver"
                 Drop="OnZoneDrop"
                 MinWidth="200"
                 HorizontalAlignment="Stretch"

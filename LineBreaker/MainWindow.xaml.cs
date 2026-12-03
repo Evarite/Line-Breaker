@@ -25,9 +25,6 @@ public partial class MainWindow : Window
     private void OnZoneDragLeave(object sender, DragEventArgs e) =>
         DropZoneHandler.OnZoneDragLeave(sender, e);
     
-    private void OnZoneDragOver(object sender, DragEventArgs e) =>
-        DropZoneHandler.OnZoneDragOver(sender, e);
-    
     private void OnZoneDrop(object sender, DragEventArgs e) =>
         DropZoneHandler.OnZoneDrop(sender, e);
 

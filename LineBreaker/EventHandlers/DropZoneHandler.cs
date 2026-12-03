@@ -3,7 +3,9 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using LineBreaker.Exceptions;
 using LineBreaker.Validators;
+using Serilog;
 
 namespace LineBreaker.EventHandlers;
 
@@ -26,11 +28,6 @@ public static class DropZoneHandler
             AnimateBackground(border, DefaultBgColor);
     }
     
-    public static void OnZoneDragOver(object sender, DragEventArgs e)
-    {
-        
-    }
-    
     public static void OnZoneDrop(object sender, DragEventArgs e)
     {
         if(sender is Border border)
@@ -38,7 +35,9 @@ public static class DropZoneHandler
 
         if (!e.Data.GetDataPresent(DataFormats.FileDrop)) 
             return;
-        
+
+        Log.Information("Files dropped");
+
         try
         {
             string[] files =
@@ -51,9 +50,13 @@ public static class DropZoneHandler
                 FileValidator.Validate(file);
             }
         }
+        catch (FileExtensionException exception)
+        {
+            Log.Error(exception, "File extension mismatch");
+        }
         catch (Exception exception)
         {
-            Console.WriteLine(exception.Message);
+            Log.Error(exception, "An unrecognized error occured during file drop");
         }
     }
 
