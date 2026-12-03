@@ -33,4 +33,9 @@ public partial class MainWindow : Window
 
     private void OnDestinationButtonClick(object sender, RoutedEventArgs e) =>
         DestinationButtonHandler.OnDestinationButtonClick(sender, e, SaveFolderName);
+    
+    private void OnClearFilesButtonClick(object sender, RoutedEventArgs e)
+    {
+        throw new NotImplementedException();
+    }
 }
