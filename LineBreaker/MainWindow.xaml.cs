@@ -31,6 +31,9 @@ public partial class MainWindow : Window
     private void OnZoneDrop(object sender, DragEventArgs e) =>
         DropZoneHandler.OnZoneDrop(sender, e);
 
-    private void OnButtonClick(object sender, RoutedEventArgs e) =>
-        ButtonHandler.OnButtonClick(sender, e);
+    private void OnReformatButtonClick(object sender, RoutedEventArgs e) =>
+        ReformatButtonHandler.OnButtonClick(sender, e);
+
+    private void OnDestinationButtonClick(object sender, RoutedEventArgs e) =>
+        DestinationButtonHandler.OnDestinationButtonClick(sender, e, SaveFolderName);
 }

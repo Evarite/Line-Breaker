@@ -2,7 +2,7 @@
 
 namespace LineBreaker.EventHandlers;
 
-public static class ButtonHandler
+public static class ReformatButtonHandler
 {
     public static void OnButtonClick(object sender, RoutedEventArgs args)
     {
