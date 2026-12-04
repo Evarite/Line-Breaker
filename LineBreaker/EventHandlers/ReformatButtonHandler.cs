@@ -12,6 +12,8 @@ namespace LineBreaker.EventHandlers;
 
 public static class ReformatButtonHandler
 {
+    private static bool s_isFinished = true;
+    
     public static string SaveDirectory { get; set; } = string.Empty;
     
     public static void OnButtonClick(object sender, RoutedEventArgs args,
@@ -24,7 +26,18 @@ public static class ReformatButtonHandler
                 "Save directory must be chosen");
         }
         
-        if (LimitValidator.Validate(charactersLimit, out int limit))
-            _ = FilesHandler.HandleFilesAsync(limit, SaveDirectory);
+        if (LimitValidator.Validate(charactersLimit, out int limit) && s_isFinished)
+        {
+            s_isFinished = false;
+            _ = HandleFilesAsync(limit, SaveDirectory);
+        }
+    }
+
+    private static async Task HandleFilesAsync(int limit, string saveDirectory)
+    {
+        await FilesHandler.HandleFilesAsync(limit, SaveDirectory);
+        _ = NotificationService.ShowSuccess($"Reformat finished",
+            $"{FilesHandler.Files.Count} files successfully reformated");
+        s_isFinished = true;
     }
 }
