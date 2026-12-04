@@ -1,4 +1,4 @@
-﻿#region Usings
+﻿#region
 
 using System.IO;
 using System.Text;
@@ -23,11 +23,11 @@ public static class FilesHandler
     public static async Task HandleFilesAsync(int charLimit, string saveDirectory, int maxLinesPerPage = 8)
     {
         if (charLimit <= 0)
-            throw new ArgumentOutOfRangeException(nameof(charLimit), 
+            throw new ArgumentOutOfRangeException(nameof(charLimit),
                 "Character limit must be greater than zero.");
 
         if (maxLinesPerPage <= 0)
-            throw new ArgumentOutOfRangeException(nameof(maxLinesPerPage), 
+            throw new ArgumentOutOfRangeException(nameof(maxLinesPerPage),
                 "Max lines per page must be greater than zero.");
 
         if (!string.IsNullOrWhiteSpace(saveDirectory))
@@ -80,7 +80,7 @@ public static class FilesHandler
         }
     }
 
-    private static string ProcessFile(string fileContent, int charLimit, 
+    private static string ProcessFile(string fileContent, int charLimit,
         int maxLinesPerPage)
     {
         string lineEnding = fileContent.Contains("\r\n") ? "\r\n" : "\n";
@@ -91,7 +91,7 @@ public static class FilesHandler
         {
             string rawPage = line.TrimEnd('\r');
 
-            if (!rawPage.StartsWith(PageTag) || rawPage.Length == PageTag.Length 
+            if (!rawPage.StartsWith(PageTag) || rawPage.Length == PageTag.Length
                                              || rawPage == EndTag)
             {
                 outputPages.Add(rawPage);
@@ -137,7 +137,7 @@ public static class FilesHandler
             currentParagraph.Append(line);
 
             bool isLastLine = i == rawLines.Length - 1;
-            bool isIntentionalBreak = !isLastLine && IsIntentionalBreak(line, 
+            bool isIntentionalBreak = !isLastLine && IsIntentionalBreak(line,
                 rawLines[i + 1].Trim(), charLimit);
 
             if (isIntentionalBreak || isLastLine)
@@ -163,7 +163,7 @@ public static class FilesHandler
         return wrappedLines;
     }
 
-    private static bool IsIntentionalBreak(string currentLine, string nextLine, 
+    private static bool IsIntentionalBreak(string currentLine, string nextLine,
         int charLimit)
     {
         if (nextLine.Length == 0)
@@ -172,7 +172,7 @@ public static class FilesHandler
         if (StartsWithHeaderLabel(nextLine))
             return true;
 
-        return currentLine.Length < charLimit * 0.6;
+        return currentLine.Length < charLimit * 0.7;
     }
 
     private static bool StartsWithHeaderLabel(string line)
