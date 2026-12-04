@@ -104,7 +104,7 @@
             </Grid>
         </StackPanel>
         
-        <ItemsControl x:Name="NotificationContainer" 
+        <ItemsControl x:Name="ErrorNotificationContainer" 
                       Grid.ColumnSpan="3" 
                       Grid.Column="0"
                       HorizontalAlignment="Right"
@@ -131,5 +131,34 @@
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
+        
+        <ItemsControl x:Name="SuccessNotificationContainer"
+                      Grid.ColumnSpan="3"
+                      Grid.Column="0"
+                      HorizontalAlignment="Left"
+                      VerticalAlignment="Bottom"
+                      Margin="16">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="{StaticResource BorderBrush}"
+                            Background="{StaticResource ElementBrush}"
+                            BorderThickness="3"
+                            CornerRadius="8"
+                            Padding="10, 14"
+                            Margin="0, 8, 0, 0"
+                            MaxWidth="280">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource InternalTextStyle}"
+                                       Text="{Binding Title}"
+                                       FontSize="15"/>
+                            <TextBlock Style="{StaticResource InternalTextStyle}"
+                                       Text="{Binding Message}"
+                                       FontSize="15"/>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        
     </Grid>
 </Window>

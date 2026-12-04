@@ -1,4 +1,4 @@
-﻿#region
+﻿#region Usings
 
 using System.IO;
 using System.Text;
@@ -16,27 +16,33 @@ public static class FilesHandler
     private const string PageTag = "<string>";
     private const string EndTag = "<string><END>";
 
-    private static readonly List<string> s_files = [];
+    private static readonly HashSet<string> s_files = [];
+
+    public static IReadOnlySet<string> Files => s_files;
 
     public static async Task HandleFilesAsync(int charLimit, string saveDirectory, int maxLinesPerPage = 8)
     {
         if (charLimit <= 0)
-            throw new ArgumentOutOfRangeException(nameof(charLimit), "Character limit must be greater than zero.");
+            throw new ArgumentOutOfRangeException(nameof(charLimit), 
+                "Character limit must be greater than zero.");
 
         if (maxLinesPerPage <= 0)
-            throw new ArgumentOutOfRangeException(nameof(maxLinesPerPage), "Max lines per page must be greater than zero.");
+            throw new ArgumentOutOfRangeException(nameof(maxLinesPerPage), 
+                "Max lines per page must be greater than zero.");
 
         if (!string.IsNullOrWhiteSpace(saveDirectory))
             Directory.CreateDirectory(saveDirectory);
 
         var tasks = s_files
-            .Select(file => HandleFileAsync(file, charLimit, maxLinesPerPage, saveDirectory))
+            .Select(file => HandleFileAsync(file, charLimit, maxLinesPerPage,
+                saveDirectory))
             .ToList();
 
         await Task.WhenAll(tasks);
     }
 
-    private static async Task HandleFileAsync(string filePath, int charLimit, int maxLinesPerPage, string saveDirectory)
+    private static async Task HandleFileAsync(string filePath, int charLimit,
+        int maxLinesPerPage, string saveDirectory)
     {
         try
         {
@@ -44,9 +50,9 @@ public static class FilesHandler
             Encoding encoding;
 
             // Default to UTF-8 without BOM, but auto-switch if the file has a BOM (UTF-8, UTF-16 LE/BE, etc.)
-            using (var reader = new StreamReader(filePath, 
-                           new UTF8Encoding(encoderShouldEmitUTF8Identifier: false), 
-                           detectEncodingFromByteOrderMarks: true))
+            using (var reader = new StreamReader(filePath,
+                       new UTF8Encoding(false),
+                       true))
             {
                 content = await reader.ReadToEndAsync();
                 encoding = reader.CurrentEncoding;
@@ -74,7 +80,8 @@ public static class FilesHandler
         }
     }
 
-    private static string ProcessFile(string fileContent, int charLimit, int maxLinesPerPage)
+    private static string ProcessFile(string fileContent, int charLimit, 
+        int maxLinesPerPage)
     {
         string lineEnding = fileContent.Contains("\r\n") ? "\r\n" : "\n";
         string[] rawPages = fileContent.Split('\n');
@@ -84,15 +91,16 @@ public static class FilesHandler
         {
             string rawPage = line.TrimEnd('\r');
 
-            if (!rawPage.StartsWith(PageTag) || rawPage.Length == PageTag.Length || rawPage == EndTag)
+            if (!rawPage.StartsWith(PageTag) || rawPage.Length == PageTag.Length 
+                                             || rawPage == EndTag)
             {
                 outputPages.Add(rawPage);
                 continue;
             }
 
             string body = rawPage[PageTag.Length..];
-            List<string> wrappedLines = RewrapPage(body, charLimit);
-            List<string> splitPages = CreatePages(wrappedLines, maxLinesPerPage);
+            var wrappedLines = RewrapPage(body, charLimit);
+            var splitPages = CreatePages(wrappedLines, maxLinesPerPage);
 
             outputPages.AddRange(splitPages);
         }
@@ -129,7 +137,8 @@ public static class FilesHandler
             currentParagraph.Append(line);
 
             bool isLastLine = i == rawLines.Length - 1;
-            bool isIntentionalBreak = !isLastLine && IsIntentionalBreak(line, rawLines[i + 1].Trim(), charLimit);
+            bool isIntentionalBreak = !isLastLine && IsIntentionalBreak(line, 
+                rawLines[i + 1].Trim(), charLimit);
 
             if (isIntentionalBreak || isLastLine)
             {
@@ -154,7 +163,8 @@ public static class FilesHandler
         return wrappedLines;
     }
 
-    private static bool IsIntentionalBreak(string currentLine, string nextLine, int charLimit)
+    private static bool IsIntentionalBreak(string currentLine, string nextLine, 
+        int charLimit)
     {
         if (nextLine.Length == 0)
             return true;
@@ -181,12 +191,10 @@ public static class FilesHandler
         // Glue en-dashes to the preceding word so a line never starts with "–"
         var words = new List<string>(rawWords.Length);
         foreach (string word in rawWords)
-        {
             if (word == "–" && words.Count > 0)
                 words[^1] = words[^1] + " –";
             else
                 words.Add(word);
-        }
 
         var currentLine = new StringBuilder(charLimit);
         foreach (string word in words)
@@ -236,7 +244,7 @@ public static class FilesHandler
 
     public static void AddFiles(List<string> files, TextBlock currentFilesCount)
     {
-        s_files.AddRange(files);
+        s_files.UnionWith(files);
         currentFilesCount.Text = s_files.Count.ToString();
     }
 

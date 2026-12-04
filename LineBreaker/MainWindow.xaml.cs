@@ -16,7 +16,8 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        NotificationContainer.ItemsSource = NotificationService.Items;
+        ErrorNotificationContainer.ItemsSource = NotificationService.ErrorItems;
+        SuccessNotificationContainer.ItemsSource = NotificationService.SuccessItems;
     }
 
     private void OnZoneDragEnter(object sender, DragEventArgs e) =>
