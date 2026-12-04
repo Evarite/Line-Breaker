@@ -48,6 +48,6 @@ public static class FileValidator
     private static void ValidateUniqueness(string file)
     {
         if (FilesHandler.Files.Contains(file))
-            throw new ArgumentException($"File {file} is already added");
+            throw new ArgumentException($"File {Path.GetFileName(file)} is already added");
     }
 }
