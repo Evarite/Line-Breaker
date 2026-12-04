@@ -1,4 +1,5 @@
 ﻿using LineBreaker.Exceptions;
+using LineBreaker.FileHandlers;
 using LineBreaker.Notifications;
 using Serilog;
 using Path = System.IO.Path;
@@ -15,14 +16,22 @@ public static class FileValidator
         try
         {
             ValidateExtension(file);
+            ValidateUniqueness(file);
         }
         catch (FileExtensionException exception)
         {
             string errorType = "File extension mismatch";
-            
+
             NotificationService.ShowError(errorType, exception.Message);
             Log.Error(exception, errorType);
             return false;
+        }
+        catch (ArgumentException exception)
+        {
+            string errorType = "File exists";
+            
+            NotificationService.ShowError(errorType, exception.Message);
+            Log.Error(exception, errorType);
         }
 
         return true;
@@ -33,7 +42,12 @@ public static class FileValidator
         string extension = Path.GetExtension(file);
 
         if (!SupportedExtensions.Contains(extension))
-            throw new 
-                FileExtensionException(Path.GetFileName(file), Path.GetExtension(file));
+            throw new FileExtensionException(Path.GetFileName(file), Path.GetExtension(file));
+    }
+
+    private static void ValidateUniqueness(string file)
+    {
+        if (FilesHandler.Files.Contains(file))
+            throw new ArgumentException($"File {file} is already added");
     }
 }
